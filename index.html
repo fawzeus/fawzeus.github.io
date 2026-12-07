@@ -1,939 +1,1054 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="no-js" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>Faouzi's Portfolio</title>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta content="" name="keywords">
-  <meta content="" name="description">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faouzi Rjili — Software Engineer</title>
+  <meta name="description" content="Faouzi Rjili is a software engineer in Tunis building embedded Linux payment terminals in C/C++ at Telnet, with a soft spot for computer vision, reinforcement learning and games.">
+  <meta name="author" content="Faouzi Rjili">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fawzeus.github.io/">
 
-  <!-- Favicons -->
-  <link href="img/favicon.ico" rel="icon">
-  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fawzeus.github.io/">
+  <meta property="og:title" content="Faouzi Rjili — Software Engineer">
+  <meta property="og:description" content="Embedded Linux, C/C++ and payment terminals by day. Computer vision, AI experiments and games by night.">
+  <meta property="og:image" content="https://fawzeus.github.io/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Faouzi Rjili — software engineer in Tunis">
+  <meta property="og:site_name" content="Faouzi Rjili">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Faouzi Rjili — Software Engineer">
+  <meta name="twitter:description" content="Embedded Linux, C/C++ and payment terminals by day. Computer vision, AI experiments and games by night.">
+  <meta name="twitter:image" content="https://fawzeus.github.io/img/og-image.jpg">
+  <meta name="twitter:image:alt" content="Faouzi Rjili — software engineer in Tunis">
 
-  <!-- Bootstrap CSS File -->
-  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <meta name="theme-color" content="#07090c">
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="img/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Faouzi Rjili">
 
-  <!-- Libraries CSS Files -->
-  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
+  <!-- Self-hosted type -->
+  <link rel="preload" href="fonts/inter-normal-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-grotesk-normal-variable.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Main Stylesheet File -->
-  <link href="css/style.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/modern.css">
 
-  <!-- =======================================================
-    Theme Name: DevFolio
-    Theme URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
-    Author: BootstrapMade.com
-    License: https://bootstrapmade.com/license/
-  ======================================================= -->
+  <script>
+    // Theme before first paint, so there is no flash.
+    (function () {
+      try {
+        var saved = localStorage.getItem('fr-theme');
+        document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+      } catch (error) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Faouzi Rjili",
+      "url": "https://fawzeus.github.io/",
+      "image": "https://fawzeus.github.io/img/og-image.jpg",
+      "jobTitle": "Software Engineer",
+      "worksFor": { "@type": "Organization", "name": "Telnet" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Higher School of Communication of Tunis (SUP'COM)" },
+      "knowsAbout": ["Embedded Linux", "C++", "Payment terminals", "Computer vision", "Reinforcement learning"],
+      "sameAs": [
+        "https://github.com/fawzeus",
+        "https://www.linkedin.com/in/faouzi-rjili-5300a0193/",
+        "https://www.youtube.com/channel/UCeyP34MyA_aMt3jvV61cNVg"
+      ]
+    }
+  </script>
 </head>
 
-<body id="page-top">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!--/ Nav Star /-->
-  <nav class="navbar navbar-b navbar-trans navbar-expand-md fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand js-scroll" href="#page-top">Portfolio</a>
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault"
-        aria-controls="navbarDefault" aria-expanded="false" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="navbar-collapse collapse justify-content-end" id="navbarDefault">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link js-scroll active" href="#home">Home</a>
+  <!-- Decorative layers -->
+  <div class="page-noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-graduation" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-shopping" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  </svg>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#home" aria-label="Faouzi Rjili — back to top">
+        <span class="brand__mark" aria-hidden="true">FR</span>
+        <span class="brand__text">Faouzi Rjili<span class="brand__sub">Software Engineer</span></span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <div class="nav__links">
+          <a class="nav__link" href="#about">About</a>
+          <a class="nav__link" href="#experience">Experience</a>
+          <a class="nav__link" href="#work">Work</a>
+          <a class="nav__link" href="#skills">Toolkit</a>
+          <a class="nav__link" href="#contact">Contact</a>
+        </div>
+        <div class="nav__extra">
+          <a class="btn btn--primary" href="doc/Faouzi_Rjili_Resume.pdf" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            Download résumé
+          </a>
+          <div class="nav__socials" role="group" aria-label="Social links">
+            <a href="https://github.com/fawzeus" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
+            <a href="https://www.linkedin.com/in/faouzi-rjili-5300a0193/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+            <a href="mailto:faouzi.rjili@supcom.tn" aria-label="Send an email"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></a>
+          </div>
+          <p class="nav__place">Tunis, Tunisia <span aria-hidden="true">·</span> GMT+1</p>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn command-trigger" type="button" data-command-open aria-label="Search this site" title="Search (Ctrl + K)">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <kbd class="kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+        <a class="btn btn--outline btn--sm header__resume" href="doc/Faouzi_Rjili_Resume.pdf" target="_blank" rel="noopener">
+          Résumé
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__backdrop" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="orb orb--lime"></div>
+        <div class="orb orb--aqua"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow" data-reveal>
+            <span class="status-dot" aria-hidden="true"></span>
+            Based in Tunis, Tunisia
+            <span class="eyebrow__sep" aria-hidden="true">/</span>
+            <span class="eyebrow__quiet">C/C++ · Embedded Linux</span>
+          </p>
+
+          <h1 class="hero__title" id="hero-title" data-reveal style="--reveal-delay: 70ms">
+            I build software<br>that meets the<br><em>real world.</em>
+          </h1>
+
+          <p class="hero__lede" data-reveal style="--reveal-delay: 140ms">
+            I’m <strong>Faouzi Rjili</strong>, a software engineer shipping embedded payment terminals at Telnet, an Ingenico partner. After hours, I teach machines to see, play and paint — and occasionally win arguments with a compiler.
+          </p>
+
+          <div class="hero__actions" data-reveal style="--reveal-delay: 210ms">
+            <a class="btn btn--primary" href="#work">
+              Explore my work
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            </a>
+            <a class="btn btn--ghost" href="doc/Faouzi_Rjili_Resume.pdf" target="_blank" rel="noopener">
+              Download résumé
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            </a>
+          </div>
+
+          <ul class="social-row" aria-label="Find me online" data-reveal style="--reveal-delay: 280ms">
+            <li><a href="https://github.com/fawzeus" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/faouzi-rjili-5300a0193/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+            <li><a href="mailto:faouzi.rjili@supcom.tn" aria-label="Send an email"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
+            <li><a href="https://www.youtube.com/channel/UCeyP34MyA_aMt3jvV61cNVg" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel"><svg class="icon" aria-hidden="true"><use href="#i-youtube"></use></svg></a></li>
+          </ul>
+
+          <ul class="hero__stats" data-reveal style="--reveal-delay: 350ms">
+            <li class="stat">
+              <span class="stat__value"><span data-count="15">15</span>+</span>
+              <span class="stat__label">public projects</span>
+            </li>
+            <li class="stat">
+              <span class="stat__value"><span data-count="3">3</span>+</span>
+              <span class="stat__label">years building professionally</span>
+            </li>
+            <li class="stat">
+              <span class="stat__value stat__value--small">ACPC <span class="stat__year">2021</span></span>
+              <span class="stat__label">honorable mention</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" data-reveal style="--reveal-delay: 160ms">
+          <div class="portrait" id="portrait" data-tilt>
+            <div class="portrait__glow" aria-hidden="true"></div>
+            <figure class="portrait__frame">
+              <img
+                src="img/portfolio-portrait.webp"
+                srcset="img/portfolio-portrait-480.webp 480w, img/portfolio-portrait-720.webp 720w, img/portfolio-portrait.webp 960w"
+                sizes="(max-width: 560px) calc(100vw - 48px), 430px"
+                alt="Faouzi Rjili standing by the Bosphorus at night"
+                width="960"
+                height="1200"
+                fetchpriority="high"
+                decoding="async">
+              <figcaption class="portrait__caption">
+                <span class="portrait__caption-label">Currently</span>
+                <strong>C/C++ Software Engineer</strong>
+                <span>Telnet · Ingenico partner</span>
+              </figcaption>
+            </figure>
+            <span class="float-chip float-chip--top">
+              <svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg>
+              Embedded Linux
+            </span>
+            <span class="float-chip float-chip--bottom">
+              <span class="float-chip__dot" aria-hidden="true"></span>
+              Ships · learns · repeats
+            </span>
+            <span class="portrait__coords" aria-hidden="true">36.8065° N — 10.1815° E</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero__footer">
+        <a class="scroll-cue" href="#about">
+          <span class="scroll-cue__rail" aria-hidden="true"><span></span></span>
+          Scroll to explore
+        </a>
+        <p class="hero__motto">“Ship it, then make it sing.”</p>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>C / C++</span><span class="marquee__star">✦</span>
+          <span>Embedded Linux</span><span class="marquee__star">✦</span>
+          <span>EMV &amp; NFC</span><span class="marquee__star">✦</span>
+          <span>Python</span><span class="marquee__star">✦</span>
+          <span>Computer Vision</span><span class="marquee__star">✦</span>
+          <span>Rust</span><span class="marquee__star">✦</span>
+          <span>React</span><span class="marquee__star">✦</span>
+          <span>Docker</span><span class="marquee__star">✦</span>
+          <span>PyTorch</span><span class="marquee__star">✦</span>
+          <span>SFML</span><span class="marquee__star">✦</span>
+          <span>C / C++</span><span class="marquee__star">✦</span>
+          <span>Embedded Linux</span><span class="marquee__star">✦</span>
+          <span>EMV &amp; NFC</span><span class="marquee__star">✦</span>
+          <span>Python</span><span class="marquee__star">✦</span>
+          <span>Computer Vision</span><span class="marquee__star">✦</span>
+          <span>Rust</span><span class="marquee__star">✦</span>
+          <span>React</span><span class="marquee__star">✦</span>
+          <span>Docker</span><span class="marquee__star">✦</span>
+          <span>PyTorch</span><span class="marquee__star">✦</span>
+          <span>SFML</span><span class="marquee__star">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker" data-reveal><span>01</span> / About</p>
+          <h2 class="section-title" id="about-title" data-reveal style="--reveal-delay: 60ms">
+            Engineer by trade.<br><em>Builder by habit.</em>
+          </h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__copy">
+            <p class="about__lead" data-reveal>
+              I like problems where software has consequences — the kind that runs on a payment terminal in someone’s hand, or makes a first-time player grin.
+            </p>
+            <p data-reveal style="--reveal-delay: 60ms">
+              I hold an ICT engineering degree from the Higher School of Communication of Tunis (SUP’COM). At Telnet, an Ingenico partner, I build embedded Linux C/C++ software for payment terminals: NFC, contact and magstripe transactions, field fixes, and terminal certification.
+            </p>
+            <p data-reveal style="--reveal-delay: 120ms">
+              My foundation comes from competitive programming — I competed at the ACPC and still reach for an algorithm before a shortcut. Off the clock, I build across computer vision, reinforcement learning, networking and games, mostly because I want to understand how things work.
+            </p>
+            <p data-reveal style="--reveal-delay: 180ms">
+              I care about software that is clear, dependable, and kind to the next person who reads it.
+            </p>
+            <div class="about__links" data-reveal style="--reveal-delay: 240ms">
+              <a class="text-link" href="#contact">Start a conversation <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              <a class="text-link text-link--muted" href="doc/Faouzi_Rjili_Resume.pdf" target="_blank" rel="noopener">Read the full résumé <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="about__code" data-reveal style="--reveal-delay: 120ms">
+            <div class="terminal">
+              <div class="terminal__bar">
+                <span class="terminal__dot terminal__dot--red" aria-hidden="true"></span>
+                <span class="terminal__dot terminal__dot--amber" aria-hidden="true"></span>
+                <span class="terminal__dot terminal__dot--green" aria-hidden="true"></span>
+                <span class="terminal__title">faouzi.config.ts</span>
+                <span class="terminal__badge">live</span>
+              </div>
+              <pre class="terminal__body"><code><span class="tok-key">const</span> <span class="tok-var">faouzi</span> = {
+  role:      <span class="tok-str">"C/C++ Software Engineer"</span>,
+  company:   <span class="tok-str">"Telnet · Ingenico partner"</span>,
+  base:      <span class="tok-str">"Tunis, Tunisia"</span>,
+  focus:     [<span class="tok-str">"embedded linux"</span>, <span class="tok-str">"payments"</span>,
+              <span class="tok-str">"computer vision"</span>],
+  currently: <span class="tok-str">"shipping terminal features"</span>,
+  afterHours: <span class="tok-str">"training agents &amp; making games"</span>,
+  openTo:    <span class="tok-str">"interesting problems"</span>,
+};<span class="terminal__cursor" aria-hidden="true"></span></code></pre>
+              <div class="terminal__footer">
+                <span class="terminal__prompt" aria-hidden="true">~/faouzi</span>
+                <span class="terminal__status"><span aria-hidden="true">●</span> compiles on first try*</span>
+              </div>
+            </div>
+            <p class="about__code-note">* occasionally. We don’t talk about the other times.</p>
+          </div>
+        </div>
+
+        <ul class="facts">
+          <li class="fact" data-reveal>
+            <span class="fact__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span>
+            <span class="fact__label">Based in</span>
+            <strong class="fact__value">Tunis, Tunisia</strong>
+            <span class="fact__note">Ariana · GMT+1</span>
           </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#about">About</a>
+          <li class="fact" data-reveal style="--reveal-delay: 60ms">
+            <span class="fact__icon"><svg class="icon" aria-hidden="true"><use href="#i-graduation"></use></svg></span>
+            <span class="fact__label">Education</span>
+            <strong class="fact__value">SUP’COM</strong>
+            <span class="fact__note">ICT Engineering, 2019—2023</span>
           </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#service">Studies</a>
+          <li class="fact" data-reveal style="--reveal-delay: 120ms">
+            <span class="fact__icon"><svg class="icon" aria-hidden="true"><use href="#i-trophy"></use></svg></span>
+            <span class="fact__label">Competitive programming</span>
+            <strong class="fact__value">ACPC 2021</strong>
+            <span class="fact__note">Honorable mention · Arab Collegiate Contest</span>
           </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#work">Projects</a>
-          </li>
-          <!--
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#blog">Blog</a>
-          </li>
-          -->
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="doc/Faouzi_Rjili_Resume.pdf">Resume</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#contact">Contact</a>
+          <li class="fact" data-reveal style="--reveal-delay: 180ms">
+            <span class="fact__icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+            <span class="fact__label">Languages</span>
+            <strong class="fact__value">Arabic · French</strong>
+            <span class="fact__note">English fluent · German basics</span>
           </li>
         </ul>
       </div>
-    </div>
-  </nav>
-  <!--/ Nav End /-->
+    </section>
 
-  <!--/ Intro Skew Star /-->
-  <div id="home" class="intro route bg-image" style="background-image: url(img/intro-bg.webp)">
-    <div class="overlay-itro"></div>
-    <div class="intro-content display-table">
-      <div class="table-cell">
-        <div class="container">
-          <!--<p class="display-6 color-d">Hello, world!</p>-->
-          <h1 class="intro-title mb-4">I am Faouzi RJILI</h1>
-          <p class="intro-subtitle"><span class="text-slider-items">ICT Engineer</span><strong
-              class="text-slider"></strong></p> <!--add two separated by ',' to make it change over time !!-->
-          <!-- <p class="pt-3"><a class="btn btn-primary btn js-scroll px-4" href="#about" role="button">Learn More</a></p> -->
-        </div>
-      </div>
-    </div>
-  </div>
-  <!--/ Intro Skew End /-->
-
-  <section id="about" class="about-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="box-shadow-full">
-            <div class="row">
-              <div class="col-md-6">
-                <div class="row">
-                  <div class="col-sm-6 col-md-5">
-                    <div class="about-img">
-                      <img src="img/portfolio_image.webp" class="img-fluid rounded b-shadow-a" alt="" fetchpriority="high">
-                    </div>
-                  </div>
-                  <div class="col-sm-6 col-md-7">
-                    <div class="about-info">
-                      <p><span class="title-s">Name: </span> <span>Faouzi RJILI</span></p>
-                      <p><span class="title-s">Profile: </span> <span>Software engineer</span></p>
-                      <p><span class="title-s">Email: </span> <span>faouzi.rjili@supcom.com</span></p>
-                      <p><span class="title-s">Phone: </span> <span>(+216) 50569494</span></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="skill-mf">
-                  <p class="title-s">Skills</p>
-
-                  <span>Linux</span> <span class="pull-right">70%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-
-                  <span>Python</span> <span class="pull-right">85%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-
-                  <span>C/C++</span> <span class="pull-right">80%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-
-                  <span>Rust</span> <span class="pull-right">40%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-
-                  <span>JavaScript</span> <span class="pull-right">75%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-
-                  <span>ReactJS/Express.js</span> <span class="pull-right">80%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-
-                  <span>Docker/Docker-Compose</span> <span class="pull-right">80%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="about-me pt-4 pt-md-0">
-                  <div class="title-box-2">
-                    <h5 class="title-left">
-                      About me
-                    </h5>
-                  </div>
-                  <p class="lead">
-                      Hello, I am Faouzi Rjili, a Software Engineer with a degree from the Higher School of Communication of Tunis (SUP'COM). I currently work as a C/C++ Software Engineer at Telnet, an Ingenico partner, where I specialize in embedded Linux C/C++ development for payment terminal systems — including protocol implementation (NFC, contact, and magstripe transactions), field issue resolution, and terminal certification. Prior to this, I worked as a freelance developer, building applications in Python, Java, and C/C++ for international clients on Upwork.
-
-                      My programming background is complemented by a strong algorithmic foundation from competitive programming, including the Africa and Arab Collegiate Programming Championship (ACPC). I've also worked on side projects spanning computer vision, reinforcement learning, and networking algorithms, as well as game development in C++ with SFML and Python with Pygame.
-
-                      As a Software Engineer, I'm excited to keep growing my skills and contribute to challenging, high-impact projects with a strong team.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!--/ Section Services Star /-->
-
-  <section id="service" class="services-mf route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="title-box text-center">
-            <h3 class="title-a">
-              Studies
-            </h3>
-            <p class="subtitle-a">
-
-            </p>
-            <div class="line-mf"></div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-
-        <div class="col-md-4">
-          <div class="work-box">
-            <div class="work-img" style="text-align: center;">
-              <img src="img/lycee.webp" width="190" height="190" alt="" class="img-fluid" loading="lazy" decoding="async">
-            </div>
-            <div class="work-content">
-              <h2 class="s-title">high school</h2>
-              <p class="s-description text-center">
-                baccalaureate degree with Excellent grade (16.59/20)
-              </p>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="http://www.ipein.rnu.tn/fra/s1323/pages/1/Pr%C3%A9sentation" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/ipein.webp" width="280" height="187" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <h2 class="s-title">IPEIN</h2>
-                <p class="s-description text-center">
-                  2 years of pre-engineering at IPEIN , rank 11/700 in the national Exam
-                </p>
-              </div>
-            </a>
-          </div>
-        </div>
-
-
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="http://www.supcom.mincom.tn/Fr/a-propos-de-l-ecole_11_13" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/supcom.webp" width="280" height="187" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <h2 class="s-title">SUP'COM</h2>
-                <p class="s-description text-center">
-                  ICT Engineering Student at higher school of communication of Tunis
-                </p>
-              </div>
-            </a>
-          </div>
-        </div>
-
-      </div>
-      <!--
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico">
-              <span class="ico-circle"><i class="ion-android-phone-portrait"></i></span>
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">Responsive Design</h2>
-              <p class="s-description text-center">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni adipisci eaque autem fugiat! Quia,
-                provident vitae! Magni
-                tempora perferendis eum non provident.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico">
-              <span class="ico-circle"><i class="ion-paintbrush"></i></span>
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">Graphic Design</h2>
-              <p class="s-description text-center">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni adipisci eaque autem fugiat! Quia,
-                provident vitae! Magni
-                tempora perferendis eum non provident.
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="service-box">
-            <div class="service-ico">
-              <span class="ico-circle"><i class="ion-stats-bars"></i></span>
-            </div>
-            <div class="service-content">
-              <h2 class="s-title">Marketing Services</h2>
-              <p class="s-description text-center">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni adipisci eaque autem fugiat! Quia,
-                provident vitae! Magni
-                tempora perferendis eum non provident.
-              </p>
-            </div>
-          </div>
-        </div>
-        -->
-    </div>
-    </div>
-  </section>
-
-  <!--/ Section Services End /-->
-  <!--
-  <div class="section-counter paralax-mf bg-image" style="background-image: url(img/counters-bg.jpg)">
-    <div class="overlay-mf"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-3 col-lg-3">
-          <div class="counter-box">
-            <div class="counter-ico">
-              <span class="ico-circle"><i class="ion-checkmark-round"></i></span>
-            </div>
-            <div class="counter-num">
-              <p class="counter">450</p>
-              <span class="counter-text">WORKS COMPLETED</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-3 col-lg-3">
-          <div class="counter-box pt-4 pt-md-0">
-            <div class="counter-ico">
-              <span class="ico-circle"><i class="ion-ios-calendar-outline"></i></span>
-            </div>
-            <div class="counter-num">
-              <p class="counter">15</p>
-              <span class="counter-text">YEARS OF EXPERIENCE</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-3 col-lg-3">
-          <div class="counter-box pt-4 pt-md-0">
-            <div class="counter-ico">
-              <span class="ico-circle"><i class="ion-ios-people"></i></span>
-            </div>
-            <div class="counter-num">
-              <p class="counter">550</p>
-              <span class="counter-text">TOTAL CLIENTS</span>
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-3 col-lg-3">
-          <div class="counter-box pt-4 pt-md-0">
-            <div class="counter-ico">
-              <span class="ico-circle"><i class="ion-ribbon-a"></i></span>
-            </div>
-            <div class="counter-num">
-              <p class="counter">36</p>
-              <span class="counter-text">AWARD WON</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
--->
-  <!--/ Section Portfolio Star /-->
-  <section id="work" class="portfolio-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="title-box text-center">
-            <h3 class="title-a">
-              Projects
-            </h3>
-            <p class="subtitle-a">
-
-              these are my public projects with Github links, it's about Computer Vision,NLP and software development.
-            </p>
-            <div class="line-mf"></div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzirjili/hand-tracking" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/work-1.webp" width="290" height="233" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Ai virtual mouse</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">Computer Vision</span> / <span class="w-date">8 Oct. 2021</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzirjili/sudoku-solver" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/work-2.webp" width="230" height="230" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Sudoku Solver</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">Computer Vision</span> / <span class="w-date">20 oct. 2021</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzirjili/face-recognition" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/work-3.webp" alt="" width="230" height="230" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Face recognition</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">Computer Vision</span> / <span class="w-date">10 Sep. 2021</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzirjili/text-summarizer" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/work-4.webp" alt="" width="400" height="200" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Text summarizer</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">NLP</span> / <span class="w-date">2 Nov. 2021</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzirjili/Ascii-Art" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/work-5.jfif.webp" width="175" height="175" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">ASCII art</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">Computer Vision</span> / <span class="w-date">1 oct. 2021</span>
-                    </div>
-                  </div>
-                  <div class="col-sm-4">
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzeus/images-colorization" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/colorization.webp" width="310" height="175" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Image colorizition</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">Computer Vision</span> / <span class="w-date">20 Nov. 2021</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-
-
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzeus/snake-game-deep-reinforcement-learning" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/snake-game.webp" width="260" height="270" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Ai play snake Game</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">Deep reinforcement learning</span> / <span class="w-date">
-                        1.Dec.2021</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzeus/distance-algorithms-visualization" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/work-5.webp" width="277" height="290" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Path Finding Visualizer</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">React JS</span> / <span class="w-date">
-                        15.Nov.2023</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzeus/21-game" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/21.webp" width="312" height="291" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">21 Game</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">C++/SFML</span> / <span class="w-date">
-                        10.Jan.2024</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzeus/snake-game" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/snake-game-shot.webp" width="412" height="240" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Snake Game</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">C++/SFML</span> / <span class="w-date">
-                        16.March.2024</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzeus/flappy-bird" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/flappy-bird.webp" width="295" height="204" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Flappy Bird Game</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">C++/SFML</span> / <span class="w-date">
-                        18.March.2024</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-
-
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzeus/tetris-game" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/tetris-game.webp" width="314" height="204" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Tetris Game</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">C++/SFML</span> / <span class="w-date">
-                        3.Apr.2024</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-
-
-        <div class="col-md-4">
-          <div class="work-box">
-            <a href="https://github.com/fawzeus/maze-generator" target="_blank">
-              <div class="work-img" style="text-align: center;">
-                <img src="img/maze-generator.webp" width="208" height="204" alt="" class="img-fluid" loading="lazy" decoding="async">
-              </div>
-              <div class="work-content">
-                <div class="row">
-                  <div class="col-sm-8">
-                    <h2 class="w-title">Maze Generator</h2>
-                    <div class="w-more">
-                      <span class="w-ctegory">C++/SFML</span> / <span class="w-date">
-                        23.Jul.2024</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-
-      </div>
-    </div>
-  </section>
-  <!--/ Section Portfolio End /-->
-
-  <!--/ Section Testimonials Star /-->
-  <!--
-  <div class="testimonials paralax-mf bg-image" style="background-image: url(img/overlay-bg.jpg)">
-    <div class="overlay-mf"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12">
-          <div id="testimonial-mf" class="owl-carousel owl-theme">
-            <div class="testimonial-box">
-              <div class="author-test">
-                <img src="img/testimonial-2.jpg" alt="" class="rounded-circle b-shadow-a">
-                <span class="author">Xavi Alonso</span>
-              </div>
-              <div class="content-test">
-                <p class="description lead">
-                  Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem. Lorem ipsum dolor sit amet,
-                  consectetur adipiscing elit.
-                </p>
-                <span class="comit"><i class="fa fa-quote-right"></i></span>
-              </div>
-            </div>
-            <div class="testimonial-box">
-              <div class="author-test">
-                <img src="img/testimonial-4.jpg" alt="" class="rounded-circle b-shadow-a">
-                <span class="author">Marta Socrate</span>
-              </div>
-              <div class="content-test">
-                <p class="description lead">
-                  Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem. Lorem ipsum dolor sit amet,
-                  consectetur adipiscing elit.
-                </p>
-                <span class="comit"><i class="fa fa-quote-right"></i></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
--->
-
-  <!--/ Section Blog Star /-->
-  <!--
-  <section id="blog" class="blog-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="title-box text-center">
-            <h3 class="title-a">
-              Blog
-            </h3>
-            <p class="subtitle-a">
-              Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-            </p>
-            <div class="line-mf"></div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <a href="blog-single.html"><img src="img/post-1.jpg" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Travel</h6>
-                </div>
-              </div>
-              <h3 class="card-title"><a href="blog-single.html">See more ideas about Travel</a></h3>
-              <p class="card-description">
-                Proin eget tortor risus. Pellentesque in ipsum id orci porta dapibus. Praesent sapien massa, convallis
-                a pellentesque nec,
-                egestas non nisi.
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/testimonial-2.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Morgan Freeman</span>
-                </a>
-              </div>
-              <div class="post-date">
-                <span class="ion-ios-clock-outline"></span> 10 min
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <a href="blog-single.html"><img src="img/post-2.jpg" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Web Design</h6>
-                </div>
-              </div>
-              <h3 class="card-title"><a href="blog-single.html">See more ideas about Travel</a></h3>
-              <p class="card-description">
-                Proin eget tortor risus. Pellentesque in ipsum id orci porta dapibus. Praesent sapien massa, convallis
-                a pellentesque nec,
-                egestas non nisi.
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/testimonial-2.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Morgan Freeman</span>
-                </a>
-              </div>
-              <div class="post-date">
-                <span class="ion-ios-clock-outline"></span> 10 min
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="card card-blog">
-            <div class="card-img">
-              <a href="blog-single.html"><img src="img/post-3.jpg" alt="" class="img-fluid"></a>
-            </div>
-            <div class="card-body">
-              <div class="card-category-box">
-                <div class="card-category">
-                  <h6 class="category">Web Design</h6>
-                </div>
-              </div>
-              <h3 class="card-title"><a href="blog-single.html">See more ideas about Travel</a></h3>
-              <p class="card-description">
-                Proin eget tortor risus. Pellentesque in ipsum id orci porta dapibus. Praesent sapien massa, convallis
-                a pellentesque nec,
-                egestas non nisi.
-              </p>
-            </div>
-            <div class="card-footer">
-              <div class="post-author">
-                <a href="#">
-                  <img src="img/testimonial-2.jpg" alt="" class="avatar rounded-circle">
-                  <span class="author">Morgan Freeman</span>
-                </a>
-              </div>
-              <div class="post-date">
-                <span class="ion-ios-clock-outline"></span> 10 min
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  -->
-  <!--/ Section Blog End /-->
-
-
-  <!--/ Section Contact-Footer Star /-->
-  <section class="paralax-mf footer-paralax bg-image sect-mt4 route" style="background-image: url(img/overlay-bg.jpg)">
-    <div class="overlay-mf"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="contact-mf">
-            <div id="contact" class="box-shadow-full">
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="title-box-2">
-                    <h5 class="title-left">
-                      Contact me
-                    </h5>
-                  </div>
-                  <div>
-                    <form action="https://formsubmit.co/ajax/rjilifawzi@gmail.com" method="POST" role="form" class="contactForm">
-                      <input type="hidden" name="_subject" value="New message from Faouzi's portfolio">
-                      <input type="hidden" name="_captcha" value="false">
-                      <input type="hidden" name="_template" value="table">
-                      <div id="sendmessage">Your message has been sent. Thank you!</div>
-                      <div id="errormessage"></div>
-                      <div class="row">
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <input type="text" name="name" class="form-control" id="name" placeholder="Your Name"
-                              data-rule="minlen:4" data-msg="Please enter at least 4 chars" />
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <input type="email" class="form-control" name="email" id="email" placeholder="Your Email"
-                              data-rule="email" data-msg="Please enter a valid email" />
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject"
-                              data-rule="minlen:4" data-msg="Please enter at least 8 chars of subject" />
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <textarea class="form-control" name="message" rows="5" data-rule="required"
-                              data-msg="Please write something for us" placeholder="Message"></textarea>
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12">
-                          <button type="submit" class="button button-a button-big button-rouded">Send Message</button>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="title-box-2 pt-4 pt-md-0">
-                    <h5 class="title-left">
-                      Get in Touch
-                    </h5>
-                  </div>
-                  <div class="more-info">
-                    <p class="lead">
-                      Thank you for visiting my portfolio.
-                    <p class="lead">
-                      Send me a message , I'll respond as soon as possible
-                    </p>
-
-                    <br>
-                    <br>
-                    <br>
-
-                    <ul class="list-ico">
-                      <li><span class="ion-ios-location"></span>El-Ghazela, Ariana, Tunisia</li>
-                      <li><span class="ion-ios-telephone"></span>(+216) 50569494</li>
-                      <li><span class="ion-email"></span>faouzi.rjili@supcom.tn</li>
-                    </ul>
-                  </div>
-                  <div class="socials">
-                    <ul>
-                      <li><a href="https://www.facebook.com/faouzi.rejili.7" target="_blank"><span class="ico-circle"><i
-                              class="ion-social-facebook"></i></span></a></li>
-                      <li><a href="https://www.instagram.com/rjili_fawzi/" target="_blank"><span class="ico-circle"><i
-                              class="ion-social-instagram"></i></span></a></li>
-                      <li><a href="https://www.linkedin.com/in/faouzi-rjili-5300a0193/" target="_blank"><span
-                            class="ico-circle"><i class="ion-social-linkedin"></i></span></a></li>
-                      <li><a href="https://github.com/fawzeus" target="_blank"><span class="ico-circle"><i
-                              class="ion-social-github"></i></span></a></li>
-                      <li><a href="https://www.youtube.com/channel/UCeyP34MyA_aMt3jvV61cNVg" target="_blank"><span
-                            class="ico-circle"><i class="ion-social-youtube"></i></span></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <footer>
+    <!-- Experience -->
+    <section class="section experience" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <div class="row">
-          <div class="col-sm-12">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="kicker" data-reveal><span>02</span> / Experience</p>
+            <h2 class="section-title" id="experience-title" data-reveal style="--reveal-delay: 60ms">
+              The road <em>so far.</em>
+            </h2>
+          </div>
+          <p class="section-note" data-reveal style="--reveal-delay: 120ms">
+            Three roles, one throughline: making complex systems behave — and keeping the people who use them happy.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline__item" data-reveal>
+            <div class="timeline__date">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span>Sep 2024 — Present</span>
+              <strong>Current</strong>
+            </div>
+            <article class="timeline__card">
+              <div class="timeline__head">
+                <div>
+                  <h3>C/C++ Software Engineer</h3>
+                  <p class="timeline__org">Telnet <span>· Ingenico partner</span> <span>· Sfax, Tunisia</span></p>
+                </div>
+                <span class="pill pill--lime">Embedded &amp; payments</span>
+              </div>
+              <ul class="timeline__points">
+                <li>Develop payment features for embedded terminals, covering NFC, contact and magstripe transactions.</li>
+                <li>Build and maintain C/C++ monetics applications alongside Ingenico, tuning performance and stability in embedded Linux.</li>
+                <li>Update production implementations and resolve field issues on terminals already in service.</li>
+                <li>Analyse and fix issues raised during Self 2000 LE terminal certification by the Pagateq lab.</li>
+                <li>Work across Git/SVN, Jira and a Docker-based development workflow inside the Ingenico partner environment.</li>
+              </ul>
+              <ul class="chips">
+                <li>C / C++</li><li>Embedded Linux</li><li>EMV</li><li>NFC</li><li>P2PE</li><li>Certification</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline__item" data-reveal>
+            <div class="timeline__date">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span>Jan 2023 — Sep 2024</span>
+              <strong>Freelance</strong>
+            </div>
+            <article class="timeline__card">
+              <div class="timeline__head">
+                <div>
+                  <h3>Freelance Developer</h3>
+                  <p class="timeline__org">Upwork <span>· Remote</span></p>
+                </div>
+                <span class="pill">Independent</span>
+              </div>
+              <ul class="timeline__points">
+                <li>Partnered with international clients to turn requirements into live applications in Python, Java and C/C++.</li>
+                <li>Shipped new features and tuned existing code for performance, reliability and usability.</li>
+              </ul>
+              <ul class="chips">
+                <li>Python</li><li>Java</li><li>C / C++</li><li>Client work</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="timeline__item" data-reveal>
+            <div class="timeline__date">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span>May 2023 — Sep 2023</span>
+              <strong>Internship</strong>
+            </div>
+            <article class="timeline__card">
+              <div class="timeline__head">
+                <div>
+                  <h3>Backend Developer</h3>
+                  <p class="timeline__org">Niiwaa <span>· End-of-studies project</span> <span>· Tunis</span></p>
+                </div>
+                <span class="pill">Architecture</span>
+              </div>
+              <ul class="timeline__points">
+                <li>Architected a containerised web-analysis platform, from the MongoDB schema to a master/worker pipeline.</li>
+                <li>Built the Express backend that extracted and processed the collected web data.</li>
+                <li>Connected workers and master with RabbitMQ and Celery; orchestrated every service with Docker Compose.</li>
+              </ul>
+              <ul class="chips">
+                <li>Node.js</li><li>Express</li><li>MongoDB</li><li>RabbitMQ</li><li>Docker</li>
+              </ul>
+            </article>
+          </li>
+        </ol>
+
+        <div class="education">
+          <div class="education__head" data-reveal>
+            <h3>Education</h3>
+            <span>Foundations, in reverse order.</span>
+          </div>
+          <div class="education__grid">
+            <article class="edu-card" data-reveal>
+              <span class="edu-card__year">2019 — 2023</span>
+              <h4>ICT Engineering</h4>
+              <p>Higher School of Communication of Tunis — SUP’COM.</p>
+              <span class="edu-card__tag">Engineering degree</span>
+            </article>
+            <article class="edu-card" data-reveal style="--reveal-delay: 60ms">
+              <span class="edu-card__year">2017 — 2019</span>
+              <h4>Pre-engineering</h4>
+              <p>Preparatory Institute for Engineering Studies of Nabeul — IPEIN.</p>
+              <span class="edu-card__tag">Ranked 11 / 700 nationally</span>
+            </article>
+            <article class="edu-card" data-reveal style="--reveal-delay: 120ms">
+              <span class="edu-card__year">2013 — 2017</span>
+              <h4>Baccalaureate</h4>
+              <p>Benguerden’s High School — mathematics track.</p>
+              <span class="edu-card__tag">Excellent grade · 16.59 / 20</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="beyond" data-reveal>
+          <p class="beyond__label">Beyond the keyboard</p>
+          <ul class="beyond__list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-trophy"></use></svg><span><strong>ACPC ’21</strong> Honorable mention</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg><span><strong>IOI coach</strong> Trained high-school contestants</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shopping"></use></svg><span><strong>Founder</strong> Ran an e-commerce business</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg><span><strong>Red Crescent</strong> Rescue workshop, 2019</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="kicker" data-reveal><span>03</span> / Toolkit</p>
+            <h2 class="section-title" id="skills-title" data-reveal style="--reveal-delay: 60ms">
+              Tools I think <em>with.</em>
+            </h2>
+          </div>
+          <p class="section-note" data-reveal style="--reveal-delay: 120ms">
+            A mix of low-level precision and high-level curiosity. The common thread is understanding the whole stack.
+          </p>
+        </div>
+
+        <div class="skills__grid">
+          <article class="skill-card" data-reveal>
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span>
+              <span class="skill-card__num" aria-hidden="true">01</span>
+            </div>
+            <h3>Systems &amp; languages</h3>
+            <p>Where performance, memory and correctness all matter at once.</p>
+            <ul class="chips">
+              <li>C</li><li>C++</li><li>Python</li><li>Rust</li><li>Java</li><li>JavaScript</li><li>Linux</li><li>Algorithms</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal style="--reveal-delay: 60ms">
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+              <span class="skill-card__num" aria-hidden="true">02</span>
+            </div>
+            <h3>Embedded &amp; payments</h3>
+            <p>Making money move safely, one transaction at a time.</p>
+            <ul class="chips">
+              <li>Embedded Linux</li><li>EMV</li><li>NFC</li><li>Contact / Magstripe</li><li>ZVT / OPI / ECR</li><li>P2PE</li><li>HSM</li><li>Certification</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal style="--reveal-delay: 120ms">
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
+              <span class="skill-card__num" aria-hidden="true">03</span>
+            </div>
+            <h3>Web &amp; infrastructure</h3>
+            <p>From a React view to the containers underneath it.</p>
+            <ul class="chips">
+              <li>React</li><li>Express.js</li><li>Node.js</li><li>MongoDB</li><li>Docker</li><li>Docker Compose</li><li>RabbitMQ</li><li>Celery</li><li>Git / SVN</li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal style="--reveal-delay: 180ms">
+            <div class="skill-card__head">
+              <span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+              <span class="skill-card__num" aria-hidden="true">04</span>
+            </div>
+            <h3>AI &amp; computer vision</h3>
+            <p>Experiments that try to make pixels mean something.</p>
+            <ul class="chips">
+              <li>OpenCV</li><li>PyTorch</li><li>Deep Learning</li><li>GANs</li><li>Reinforcement Learning</li><li>NLP</li><li>spaCy</li><li>NumPy</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="principles" data-reveal>
+          <p class="principles__intro">How I like to work</p>
+          <ol class="principles__list">
+            <li><span aria-hidden="true">01</span> Understand the root cause before touching the fix.</li>
+            <li><span aria-hidden="true">02</span> Prefer clear code over clever code — then optimize.</li>
+            <li><span aria-hidden="true">03</span> Ship, measure, refine. Repeat with better questions.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="kicker" data-reveal><span>04</span> / Selected work</p>
+            <h2 class="section-title" id="work-title" data-reveal style="--reveal-delay: 60ms">
+              Things I’ve <em>built.</em>
+            </h2>
+          </div>
+          <div class="work__intro" data-reveal style="--reveal-delay: 120ms">
+            <p class="section-note">Public experiments in computer vision, reinforcement learning, algorithms and games. All source is open.</p>
+            <p class="projects__count" id="project-count" aria-live="polite">15 projects</p>
+          </div>
+        </div>
+
+        <div class="work__now" data-reveal>
+          <span class="work__now-icon" aria-hidden="true"><svg class="icon"><use href="#i-briefcase"></use></svg></span>
+          <div class="work__now-copy">
+            <p class="work__now-label"><span class="status-dot" aria-hidden="true"></span> Currently in production</p>
+            <p class="work__now-title">C/C++ Software Engineer <span>at Telnet · Ingenico partner</span></p>
+            <p class="work__now-desc">Building NFC, contact and magstripe payment flows for certified embedded terminals — from feature work to field fixes and Self 2000 LE certification.</p>
+          </div>
+          <a class="text-link work__now-link" href="#experience">
+            Full experience
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter projects" data-reveal>
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span>15</span></button>
+          <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; Vision <span>7</span></button>
+          <button class="filter" type="button" data-filter="games" aria-pressed="false">Games <span>5</span></button>
+          <button class="filter" type="button" data-filter="systems" aria-pressed="false">Algorithms &amp; Systems <span>3</span></button>
+        </div>
+
+        <div class="projects" id="projects">
+          <article class="project" data-category="ai" data-reveal>
+            <a class="project__link" href="https://github.com/fawzeus/hand-tracking" target="_blank" rel="noopener noreferrer" aria-label="AI Virtual Mouse on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-virtual-mouse.webp" alt="Hand tracking a webcam feed to control a virtual mouse" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Computer Vision</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>AI Virtual Mouse</h3>
+                  <span class="project__year">2021</span>
+                </div>
+                <p>A webcam-powered virtual mouse: hand tracking turns gestures into cursor movement and clicks.</p>
+                <ul class="project__stack"><li>Python</li><li>OpenCV</li><li>Hand tracking</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="systems" data-reveal style="--reveal-delay: 60ms">
+            <a class="project__link" href="https://github.com/fawzeus/Buffon-s-needle-simulator" target="_blank" rel="noopener noreferrer" aria-label="Buffon’s Needle on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-buffon.webp" alt="A Monte Carlo simulation of needles crossing parallel lines" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Probability · Simulation</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Buffon’s Needle</h3>
+                  <span class="project__year">2024</span>
+                </div>
+                <p>A Monte Carlo experiment in C++/SFML that drops needles to estimate π, one frame at a time.</p>
+                <ul class="project__stack"><li>C++</li><li>SFML</li><li>Monte Carlo</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="systems" data-reveal style="--reveal-delay: 120ms">
+            <a class="project__link" href="https://github.com/fawzeus/data-compression-tool" target="_blank" rel="noopener noreferrer" aria-label="Data Compressor on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-compression.webp" alt="A Huffman encoding tree visualisation" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Systems · C</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Data Compressor</h3>
+                  <span class="project__year">2025</span>
+                </div>
+                <p>A lossless file compressor in C built on Huffman encoding — smaller files, zero data loss.</p>
+                <ul class="project__stack"><li>C</li><li>Huffman</li><li>CLI</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="ai" data-reveal style="--reveal-delay: 180ms">
+            <a class="project__link" href="https://github.com/fawzeus/snake-game-deep-reinforcement-learning" target="_blank" rel="noopener noreferrer" aria-label="AI Plays Snake on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-rl-snake.webp" alt="A reinforcement learning diagram for a snake agent" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Deep reinforcement learning</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>AI Plays Snake</h3>
+                  <span class="project__year">2021</span>
+                </div>
+                <p>A Pygame snake agent trained with deep reinforcement learning to chase high scores on its own.</p>
+                <ul class="project__stack"><li>PyTorch</li><li>Pygame</li><li>Deep RL</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="ai" data-reveal style="--reveal-delay: 240ms">
+            <a class="project__link" href="https://github.com/fawzeus/images-colorization" target="_blank" rel="noopener noreferrer" aria-label="Image Colorization on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-colorization.webp" alt="A black-and-white portrait next to a colourised version" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Deep learning</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Image Colorization</h3>
+                  <span class="project__year">2021</span>
+                </div>
+                <p>A conditional GAN that learns to bring black-and-white photographs back into colour.</p>
+                <ul class="project__stack"><li>Python</li><li>GAN</li><li>Deep Learning</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="games" data-reveal style="--reveal-delay: 300ms">
+            <a class="project__link" href="https://github.com/fawzeus/maze-generator" target="_blank" rel="noopener noreferrer" aria-label="Maze Generator on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-maze.webp" alt="A generated maze drawn in white lines on a dark background" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Algorithms · Games</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Maze Generator</h3>
+                  <span class="project__year">2024</span>
+                </div>
+                <p>Four maze algorithms — DFS, Hunt &amp; Kill, Prim and Shift Origin — rendered live with SFML.</p>
+                <ul class="project__stack"><li>C++</li><li>SFML</li><li>Algorithms</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="games" data-reveal style="--reveal-delay: 360ms">
+            <a class="project__link" href="https://github.com/fawzeus/tetris-game" target="_blank" rel="noopener noreferrer" aria-label="Tetris on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-tetris.webp" alt="A colourful game of Tetris in progress" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Game development</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Tetris</h3>
+                  <span class="project__year">2024</span>
+                </div>
+                <p>The falling-block classic rebuilt from scratch with clean C++ and SFML rendering.</p>
+                <ul class="project__stack"><li>C++</li><li>SFML</li><li>OOP</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="ai" data-reveal style="--reveal-delay: 420ms">
+            <a class="project__link" href="https://github.com/fawzeus/sudoku-solver" target="_blank" rel="noopener noreferrer" aria-label="Sudoku Solver on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-sudoku.webp" alt="A Sudoku grid with detected digits highlighted" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Computer vision</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Sudoku Solver</h3>
+                  <span class="project__year">2021</span>
+                </div>
+                <p>Reads a Sudoku grid from a photo, solves it with backtracking, and paints the answer back in.</p>
+                <ul class="project__stack"><li>Python</li><li>OpenCV</li><li>Backtracking</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="ai" data-reveal style="--reveal-delay: 480ms">
+            <a class="project__link" href="https://github.com/fawzeus/face-recognition" target="_blank" rel="noopener noreferrer" aria-label="Face Recognition on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-face-recognition.webp" alt="A wireframe face illustration from the face recognition project" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Computer vision</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Face Recognition</h3>
+                  <span class="project__year">2021</span>
+                </div>
+                <p>Register faces from a webcam, then recognise them live in the frame.</p>
+                <ul class="project__stack"><li>Python</li><li>OpenCV</li><li>Computer Vision</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="ai" data-reveal style="--reveal-delay: 540ms">
+            <a class="project__link" href="https://github.com/fawzeus/text-summarizer" target="_blank" rel="noopener noreferrer" aria-label="Text Summarizer on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-text-summarizer.webp" alt="A long document being condensed into a short summary" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Natural language processing</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Text Summarizer</h3>
+                  <span class="project__year">2021</span>
+                </div>
+                <p>NLP summaries with before-and-after reading-time estimates, powered by spaCy.</p>
+                <ul class="project__stack"><li>Python</li><li>spaCy</li><li>NLP</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="games" data-reveal style="--reveal-delay: 600ms">
+            <a class="project__link" href="https://github.com/fawzeus/21-game" target="_blank" rel="noopener noreferrer" aria-label="21 Game on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-21-game.webp" alt="Two illustrated playing cards from the 21 game" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Game development</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>21 Game</h3>
+                  <span class="project__year">2024</span>
+                </div>
+                <p>Blackjack rebuilt in C++ and SFML with object-oriented design and a playable interface.</p>
+                <ul class="project__stack"><li>C++</li><li>SFML</li><li>OOP</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="games" data-reveal style="--reveal-delay: 660ms">
+            <a class="project__link" href="https://github.com/fawzeus/snake-game" target="_blank" rel="noopener noreferrer" aria-label="Snake Game on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-snake.webp" alt="The word snake built from green blocks in a dark game window" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Game development</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Snake Game</h3>
+                  <span class="project__year">2024</span>
+                </div>
+                <p>The arcade classic in C++/SFML: eat, grow, and don’t bite your own tail.</p>
+                <ul class="project__stack"><li>C++</li><li>SFML</li><li>Game loop</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="games" data-reveal style="--reveal-delay: 720ms">
+            <a class="project__link" href="https://github.com/fawzeus/flappy-bird" target="_blank" rel="noopener noreferrer" aria-label="Flappy Bird on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-flappy.webp" alt="A flappy bird game scene with pipes and a purple landscape" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Game development</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Flappy Bird</h3>
+                  <span class="project__year">2024</span>
+                </div>
+                <p>A one-more-run take on Flappy Bird, built with C++ and SFML.</p>
+                <ul class="project__stack"><li>C++</li><li>SFML</li><li>Game physics</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="ai" data-reveal style="--reveal-delay: 780ms">
+            <a class="project__link" href="https://github.com/fawzeus/Ascii-Art" target="_blank" rel="noopener noreferrer" aria-label="ASCII Art on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-ascii-art.webp" alt="A portrait rendered in layered ASCII characters" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Creative coding</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>ASCII Art</h3>
+                  <span class="project__year">2021</span>
+                </div>
+                <p>Converts MP4 video into animated, coloured ASCII art, frame by frame.</p>
+                <ul class="project__stack"><li>Python</li><li>OpenCV</li><li>ASCII</li></ul>
+              </div>
+            </a>
+          </article>
+
+          <article class="project" data-category="systems" data-reveal style="--reveal-delay: 840ms">
+            <a class="project__link" href="https://github.com/fawzeus/routing-protocols" target="_blank" rel="noopener noreferrer" aria-label="Routing Protocols on GitHub (opens in a new tab)">
+              <div class="project__media">
+                <img src="img/covers/cover-routing.webp" alt="A network graph with a highlighted shortest path" width="1200" height="750" loading="lazy" decoding="async">
+                <span class="project__type">Networking · Algorithms</span>
+                <span class="project__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>Routing Protocols</h3>
+                  <span class="project__year">2021</span>
+                </div>
+                <p>Link-state and distance-vector routing, implemented and visualised with Dijkstra’s algorithm.</p>
+                <ul class="project__stack"><li>C++</li><li>Networking</li><li>Dijkstra</li></ul>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <div class="work__cta" data-reveal>
+          <div>
+            <p class="work__cta-kicker">There is more where that came from.</p>
+            <p>Forty-odd public repositories, from algorithms to small experiments.</p>
+          </div>
+          <a class="btn btn--ghost" href="https://github.com/fawzeus" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+            Browse GitHub
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__panel">
+          <div class="contact__glow" aria-hidden="true"></div>
+          <div class="contact__copy">
+            <p class="kicker" data-reveal><span>05</span> / Contact</p>
+            <h2 class="section-title" id="contact-title" data-reveal style="--reveal-delay: 60ms">
+              Let’s build something<br><em>worth shipping.</em>
+            </h2>
+            <p class="contact__lede" data-reveal style="--reveal-delay: 120ms">
+              Have a tricky embedded problem, an AI idea, or just want to compare notes on terminal protocols? My inbox is open.
+            </p>
+
+            <a class="contact__email" href="mailto:faouzi.rjili@supcom.tn" data-reveal style="--reveal-delay: 180ms">
+              <span>faouzi.rjili@supcom.tn</span>
+              <span class="contact__email-icon" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+            </a>
+
+            <ul class="contact__details" data-reveal style="--reveal-delay: 240ms">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> <a href="tel:+21650569494">+216&nbsp;50&nbsp;569&nbsp;494</a></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Ariana, Tunisia</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> <span id="contact-time">Tunis · --:--</span></li>
+            </ul>
+
+            <div class="social-row social-row--contact" data-reveal style="--reveal-delay: 300ms" role="group" aria-label="Social links">
+              <a href="https://github.com/fawzeus" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
+              <a href="https://www.linkedin.com/in/faouzi-rjili-5300a0193/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+              <a href="https://www.instagram.com/rjili_fawzi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+              <a href="https://www.youtube.com/channel/UCeyP34MyA_aMt3jvV61cNVg" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel"><svg class="icon" aria-hidden="true"><use href="#i-youtube"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="contact__form-wrap" data-reveal style="--reveal-delay: 140ms">
+            <form class="contact-form" id="contact-form" action="https://formsubmit.co/ajax/rjilifawzi@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="New message from Faouzi’s portfolio">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
+
+              <div class="form__honey" aria-hidden="true">
+                <label for="company-website">Leave this field empty</label>
+                <input id="company-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form__row">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" placeholder="Ada Lovelace" autocomplete="name" required minlength="2">
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="ada@example.com" autocomplete="email" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="subject">Subject</label>
+                <input id="subject" name="subject" type="text" placeholder="A good problem to solve" required minlength="3">
+              </div>
+
+              <div class="field field--message">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell me what you’re working on…" required minlength="10"></textarea>
+              </div>
+
+              <div class="form__footer">
+                <button class="btn btn--primary btn--submit" type="submit">
+                  <span data-button-label>Send message</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+                </button>
+                <p class="form__note">No newsletters. Just a real reply.</p>
+              </div>
+              <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </div>
-    </footer>
-  </section>
-  <!--/ Section Contact-footer End /-->
+    </section>
+  </main>
 
-  <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
-  <div id="preloader"></div>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__top">
+        <a class="footer__brand" href="#home" aria-label="Back to top">
+          <span class="brand__mark" aria-hidden="true">FR</span>
+          <span>Faouzi Rjili<small>Software engineer · builder</small></span>
+        </a>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+          <a href="doc/Faouzi_Rjili_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        </nav>
+        <a class="footer__top-link" href="#home">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> Faouzi Rjili. Designed &amp; built from scratch.</p>
+        <p class="footer__meta"><span id="local-time">Tunis · --:--</span><span aria-hidden="true">·</span>Vanilla HTML, CSS &amp; JS</p>
+      </div>
+    </div>
+  </footer>
 
-  <!-- JavaScript Libraries -->
-  <script src="lib/jquery/jquery.min.js" defer></script>
-  <script src="lib/popper/popper.min.js" defer></script>
-  <script src="lib/bootstrap/js/bootstrap.min.js" defer></script>
-  <script src="lib/easing/easing.min.js" defer></script>
-  <script src="lib/typed/typed.min.js" defer></script>
-  <!-- Contact Form JavaScript File -->
-  <script src="contactform/contactform.js" defer></script>
+  <button class="back-to-top" type="button" id="back-to-top" aria-label="Back to top">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+  </button>
 
-  <!-- Template Main Javascript File -->
-  <script src="js/main.js" defer></script>
+  <!-- Command palette -->
+  <dialog class="cmdk" id="command-palette" aria-label="Quick navigation">
+    <div class="cmdk__panel">
+      <div class="cmdk__search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="command-input" type="text" placeholder="Jump to a section or link…" autocomplete="off" spellcheck="false" aria-label="Search links">
+        <kbd class="kbd" aria-hidden="true">esc</kbd>
+      </div>
+      <ul class="cmdk__list" id="command-list">
+        <li><a class="cmdk__item" href="#home" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></span><span class="cmdk__label">Home<small>Back to the top</small></span><span class="cmdk__kind">Section</span></a></li>
+        <li><a class="cmdk__item" href="#about" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span><span class="cmdk__label">About<small>The short version</small></span><span class="cmdk__kind">Section</span></a></li>
+        <li><a class="cmdk__item" href="#experience" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span><span class="cmdk__label">Experience<small>Roles, education and detours</small></span><span class="cmdk__kind">Section</span></a></li>
+        <li><a class="cmdk__item" href="#work" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span><span class="cmdk__label">Projects<small>15 things I’ve built</small></span><span class="cmdk__kind">Section</span></a></li>
+        <li><a class="cmdk__item" href="#skills" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span><span class="cmdk__label">Toolkit<small>The tools behind the work</small></span><span class="cmdk__kind">Section</span></a></li>
+        <li><a class="cmdk__item" href="#contact" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span><span class="cmdk__label">Contact<small>Start a conversation</small></span><span class="cmdk__kind">Section</span></a></li>
+        <li><a class="cmdk__item" href="doc/Faouzi_Rjili_Resume.pdf" target="_blank" rel="noopener" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span><span class="cmdk__label">Résumé<small>Download the PDF</small></span><span class="cmdk__kind">File</span></a></li>
+        <li><a class="cmdk__item" href="https://github.com/fawzeus" target="_blank" rel="noopener noreferrer" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></span><span class="cmdk__label">GitHub<small>Code, experiments and forks</small></span><span class="cmdk__kind">External</span></a></li>
+        <li><a class="cmdk__item" href="https://www.linkedin.com/in/faouzi-rjili-5300a0193/" target="_blank" rel="noopener noreferrer" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></span><span class="cmdk__label">LinkedIn<small>The professional version</small></span><span class="cmdk__kind">External</span></a></li>
+        <li><a class="cmdk__item" href="mailto:faouzi.rjili@supcom.tn" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span><span class="cmdk__label">Email<small>faouzi.rjili@supcom.tn</small></span><span class="cmdk__kind">External</span></a></li>
+      </ul>
+      <p class="cmdk__empty" id="command-empty" hidden>No matches. Try “work”, “contact” or “GitHub”.</p>
+      <div class="cmdk__footer" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to open</span>
+        <span><kbd>esc</kbd> to close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/modern.js" defer></script>
 </body>
-
 </html>
