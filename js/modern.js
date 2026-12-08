@@ -405,7 +405,7 @@
       if (window.location.protocol === 'file:') {
         if (formStatus) {
           formStatus.textContent =
-            'Please open this portfolio through a local web server or its GitHub Pages URL before sending.';
+            'This form needs a web server to send. Open the site from GitHub Pages, or email me directly.';
           formStatus.classList.add('is-error');
         }
         return;
@@ -437,7 +437,7 @@
           if (buttonLabel) buttonLabel.textContent = 'Message sent';
           if (formStatus) {
             formStatus.textContent =
-              'Thank you — your message is on its way. I’ll get back to you as soon as I can.';
+              'Thanks, got it. I’ll reply as soon as I can.';
           }
           window.setTimeout(function () {
             if (submitButton) {
@@ -455,7 +455,7 @@
           if (buttonLabel) buttonLabel.textContent = defaultLabel;
           if (formStatus) {
             formStatus.textContent =
-              'That didn’t go through. Please try again, or email me directly at faouzi.rjili@supcom.tn.';
+              'That didn’t go through. Try again, or email me directly at faouzi.rjili@supcom.tn.';
             formStatus.classList.add('is-error');
           }
         });
