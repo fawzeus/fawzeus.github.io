@@ -312,7 +312,26 @@
   /* ----- Project filters ------------------------------------------------- */
   var filters = $$('.filter');
   var projects = $$('.project');
+  var projectsGrid = $('#projects');
   var projectCount = $('#project-count');
+
+  function centerLoneProject() {
+    if (!projectsGrid) return;
+
+    projects.forEach(function (project) {
+      project.classList.remove('is-lone');
+    });
+
+    var visible = projects.filter(function (project) {
+      return !project.hidden;
+    });
+    if (!visible.length) return;
+
+    var columns = getComputedStyle(projectsGrid).gridTemplateColumns.split(' ').length;
+    if (columns > 1 && visible.length % columns === 1) {
+      visible[visible.length - 1].classList.add('is-lone');
+    }
+  }
 
   function applyFilter(filter) {
     var visible = 0;
@@ -339,6 +358,8 @@
     if (projectCount) {
       projectCount.textContent = visible + (visible === 1 ? ' project' : ' projects');
     }
+
+    centerLoneProject();
   }
 
   filters.forEach(function (button) {
@@ -346,6 +367,14 @@
       applyFilter(button.getAttribute('data-filter') || 'all');
     });
   });
+
+  var loneResizeTimer;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(loneResizeTimer);
+    loneResizeTimer = window.setTimeout(centerLoneProject, 120);
+  });
+
+  centerLoneProject();
 
   /* ----- Contact form ---------------------------------------------------- */
   var contactForm = $('#contact-form');

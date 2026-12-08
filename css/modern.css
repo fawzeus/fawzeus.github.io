@@ -2088,6 +2088,11 @@ body.nav-open .menu-toggle__bar:last-child {
   gap: 1.15rem;
 }
 
+/* JS marks a lone trailing card so it sits centred instead of leaving a hole. */
+.project.is-lone {
+  grid-column: 2 / 3;
+}
+
 .project {
   min-width: 0;
 }
