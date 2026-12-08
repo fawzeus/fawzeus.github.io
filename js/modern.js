@@ -383,10 +383,10 @@
     var formStatus = $('[data-form-status]', contactForm);
     var submitButton = $('button[type="submit"]', contactForm);
     var buttonLabel = $('[data-button-label]', contactForm);
-    var defaultLabel = buttonLabel ? buttonLabel.textContent : 'Send message';
+    var defaultLabel = buttonLabel ? buttonLabel.textContent : 'Send mail';
     var honey = $('[name="_honey"]', contactForm);
-    var ajaxEndpoint =
-      contactForm.getAttribute('data-ajax-endpoint') || contactForm.action;
+    var web3FormsEndpoint = 'https://api.web3forms.com/submit';
+    var accessKey = 'e6ecf34d-10e8-4087-83e3-517b3eaa95c3';
     var directEmail = 'faouzi.rjili@supcom.tn';
 
     function fieldValue(name) {
@@ -437,29 +437,19 @@
       }
     }
 
-    function setLoading(isLoading) {
-      if (submitButton) {
-        submitButton.disabled = isLoading;
-        if (isLoading) {
-          submitButton.setAttribute('data-state', 'loading');
-        } else {
-          submitButton.removeAttribute('data-state');
-        }
-      }
-      if (buttonLabel) {
-        buttonLabel.textContent = isLoading ? 'Sending…' : defaultLabel;
-      }
-    }
-
-    function postMessage() {
-      var payload = new FormData(contactForm);
-      if (payload.delete) payload.delete('_next');
+    function sendMessage() {
+      var payload = {
+        access_key: accessKey,
+        name: fieldValue('name'),
+        email: fieldValue('email'),
+        subject: fieldValue('subject') || 'Hello from your portfolio',
+        message: fieldValue('message')
+      };
 
       var options = {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: payload,
-        cache: 'no-store'
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       };
       var controller = null;
       var timer = null;
@@ -469,31 +459,27 @@
         options.signal = controller.signal;
         timer = window.setTimeout(function () {
           controller.abort();
-        }, 15000);
+        }, 120000);
       }
 
       function clearTimer() {
         if (timer) window.clearTimeout(timer);
       }
 
-      return fetch(ajaxEndpoint, options).then(
+      return fetch(web3FormsEndpoint, options).then(
         function (response) {
           clearTimer();
+          if (!response.ok) {
+            throw new Error('Request failed');
+          }
           return response
             .json()
-            .catch(function () {
-              return {};
-            })
+            .catch(function () { return {}; })
             .then(function (data) {
-              if (!response.ok) {
-                var failure = new Error(data.message || 'Request failed');
-                failure.status = response.status;
-                throw failure;
+              if (data && data.success && (data.success.success === true || data.success === true || data.success === 'true')) {
+                return true;
               }
-              if (data.success === true || data.success === 'true') return data;
-              var rejected = new Error(data.message || 'Request failed');
-              rejected.status = response.status;
-              throw rejected;
+              throw new Error('Request failed');
             });
         },
         function (error) {
@@ -524,19 +510,7 @@
         return;
       }
 
-      setLoading(true);
-
-      postMessage()
-        .catch(function (error) {
-          // FormSubmit's occasional Cloudflare 5xx is usually transient,
-          // so give it one quick retry before falling back to email.
-          if (error && error.status >= 500 && error.status < 600) {
-            return new Promise(function (resolve) {
-              window.setTimeout(resolve, 1200);
-            }).then(postMessage);
-          }
-          throw error;
-        })
+      sendMessage()
         .then(function () {
           contactForm.reset();
           if (submitButton) submitButton.setAttribute('data-state', 'success');
@@ -552,7 +526,11 @@
           }, 5000);
         })
         .catch(function () {
-          setLoading(false);
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.removeAttribute('data-state');
+          }
+          if (buttonLabel) buttonLabel.textContent = defaultLabel;
           setStatus('That didn’t go through. ', true, true);
         });
     });
