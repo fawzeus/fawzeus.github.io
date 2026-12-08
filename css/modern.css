@@ -2603,6 +2603,12 @@ body.nav-open .menu-toggle__bar:last-child {
   color: var(--danger);
 }
 
+.form__status a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .form__status:empty {
   display: none;
 }
