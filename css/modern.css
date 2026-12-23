@@ -2949,7 +2949,7 @@ body.nav-open .menu-toggle__bar:last-child {
   text-transform: uppercase;
 }
 
-.cmdk__item.is-hidden {
+.cmdk__list .is-hidden {
   display: none;
 }
 

@@ -1,0 +1,120 @@
+/* Payment terminal behind the "See it work" button. Uses the tokens from modern.css. */
+.work__now-link { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+html:not(.js) [data-terminal-toggle], html:not(.js) .portrait__open { display: none; }
+
+.portrait__caption strong + span { color: rgba(241, 244, 236, 0.62); font-size: 0.7rem; }
+.portrait__open {
+  position: absolute; right: 12px; top: 50%; translate: 0 -50%; padding: 0.55rem 0.9rem; border-radius: 999px;
+  background: #c8f169; color: #080b0a; font-size: 0.78rem; font-weight: 500; line-height: 1.2;
+}
+.portrait__open::after { content: ''; position: absolute; inset: -8px; }
+.portrait__open:hover { background: #d8fa84; }
+
+.pos {
+  display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
+  margin: -0.4rem 0 1.6rem; padding: 0 clamp(1.1rem, 4vw, 3rem); overflow: clip; scroll-margin-top: 0;
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse 60% 70% at 78% 40%, var(--accent-soft), transparent 75%), var(--surface-solid);
+}
+.pos[hidden] { display: none; }
+html[data-theme='light'] .pos { background: #e3e6d5; }
+html[data-theme='light'] .pos__copy > p, html[data-theme='light'] .pos__steps li:not(.is-done) { color: #4d574e; }
+.pos.is-opening { animation: pos-open 0.5s var(--ease); }
+@keyframes pos-open { from { opacity: 0; transform: translateY(-14px); } }
+.pos__copy { padding-block: 2rem; }
+.pos__copy h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; }
+.pos__copy > p { max-width: 46ch; margin-top: 0.8rem; color: var(--muted); font-family: var(--font-reading); font-size: 1rem; line-height: 1.65; }
+.pos__steps { display: grid; margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: step; }
+.pos__steps li {
+  position: relative; display: flex; align-items: center; gap: 0.9rem; min-height: 44px; color: var(--muted); counter-increment: step;
+  transition: color 0.2s var(--ease);
+}
+.pos__steps li::before {
+  content: counter(step); z-index: 1; display: grid; flex: none; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line-strong);
+  border-radius: 50%; background: var(--surface-solid); font-size: 0.78rem; font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.pos__steps li + li::after { content: ''; position: absolute; left: 13.5px; bottom: calc(50% + 14px); width: 1px; height: 16px; background: var(--line-strong); }
+.pos__steps li.is-done { color: var(--text); }
+.pos__steps li.is-done::before { border-color: var(--accent); background: var(--accent); color: var(--accent-contrast); }
+.pos__steps li.is-done::after { background: var(--accent); }
+.pos .pos__note { font-size: 0.9rem; }
+
+.pos__stage { position: relative; width: min(100%, 440px); height: 650px; margin-inline: auto; overflow: clip; overflow-clip-margin: 0; }
+.device { position: absolute; top: 70px; right: 12px; width: 286px; transition: transform 0.5s var(--ease); }
+.tpe {
+  position: relative; z-index: 2; padding: 26px 20px 24px; border-radius: 26px 26px 38px 38px; color: #f1f4ec;
+  background: linear-gradient(#323b42, #1e252b 40%, #161b20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 -8px 0 rgba(0, 0, 0, 0.25), 0 26px 34px -18px rgba(0, 0, 0, 0.7);
+}
+.tpe__slot { position: absolute; top: 7px; left: 24px; right: 24px; height: 7px; border-radius: 4px; background: #05070a; }
+.lcd {
+  height: 148px; padding: 11px 13px; border-radius: 9px; background: #d5e6b4; color: #1a2410; font: 500 0.86rem/1.4 var(--font-mono);
+  box-shadow: inset 0 3px 8px rgba(30, 45, 5, 0.35);
+}
+.lcd p:first-child { font-weight: 700; }
+.lcd__menu { margin-top: 5px; font-size: 0.76rem; line-height: 1.4; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 18px; }
+.key {
+  display: grid; place-items: center; height: 46px; padding: 0; border: 0; border-radius: 10px; background: #414b54; color: #f1f4ec;
+  font: 500 1.1rem/1 var(--font-display); box-shadow: 0 4px 0 #0c1013; cursor: pointer; transition: transform 0.06s, box-shadow 0.06s;
+}
+.key:hover { background: #505c66; }
+.key:active, .key.is-down { transform: translateY(3px); box-shadow: 0 1px 0 #0c1013; }
+.key svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.key--stop, .key--stop:hover { background: #d8483e; }
+.key--clear, .key--clear:hover { background: #f0c330; color: #14110a; }
+.key--ok, .key--ok:hover { background: #2f9e63; }
+
+.paycard {
+  position: absolute; z-index: 3; top: 336px; left: -134px; display: grid; grid-template-columns: 1fr auto; align-content: space-between; justify-items: start;
+  width: 206px; height: 130px; padding: 15px; border: 0; border-radius: 13px; background: linear-gradient(130deg, #d6f98a, #a9e86a 55%, #6ee7d8);
+  color: #080b0a; font: 500 1rem/1.25 var(--font-display); letter-spacing: -0.02em; text-align: left; cursor: pointer;
+  box-shadow: 0 16px 26px -8px rgba(0, 0, 0, 0.6); transform: rotate(-9deg); transition: transform 0.32s var(--ease);
+}
+.paycard:hover { transform: rotate(-6deg) translate(4px, -5px); }
+.paycard span { grid-column: 1 / -1; }
+.paycard__chip { width: 34px; fill: #f6e27a; stroke: #6b5a10; stroke-width: 1.2; }
+.paycard__waves { width: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.pos[data-state='reading'] .paycard { transform: rotate(-3deg) translate(112px, -230px); }
+
+/* The receipt feeds up through the slot while the terminal slides down to make room. */
+.paper { position: absolute; z-index: 1; bottom: calc(100% - 11px); left: 26px; right: 26px; height: 420px; overflow: hidden; pointer-events: none; }
+.receipt {
+  position: absolute; inset: auto 0 0; min-height: 408px; padding: 18px 13px 20px; background: #fdfdf8; color: #171b17;
+  font: 400 0.78rem/1.45 var(--font-mono); transform: translateY(100%); visibility: hidden;
+  clip-path: polygon(0 5px, 4% 0, 8% 5px, 12% 0, 16% 5px, 20% 0, 24% 5px, 28% 0, 32% 5px, 36% 0, 40% 5px, 44% 0, 48% 5px, 52% 0, 56% 5px, 60% 0, 64% 5px, 68% 0, 72% 5px, 76% 0, 80% 5px, 84% 0, 88% 5px, 92% 0, 96% 5px, 100% 0, 100% 100%, 0 100%);
+}
+.receipt > * + * { margin-top: 10px; }
+.receipt__name { font-size: 1.1rem; font-weight: 700; text-align: center; }
+.receipt .receipt__mid { margin-top: 2px; text-align: center; }
+.receipt dl { padding-top: 9px; border-top: 1px dashed #7c837a; }
+.receipt dl div { display: flex; justify-content: space-between; gap: 8px; }
+.receipt dd { margin: 0; }
+.receipt__total { font-size: 0.95rem; font-weight: 700; }
+.receipt__actions { display: flex; gap: 8px; }
+.receipt__actions > * {
+  display: grid; flex: 1; place-items: center; min-height: 40px; padding: 0 4px; border: 1.5px solid #171b17; border-radius: 7px; background: none;
+  color: #171b17; font: 700 0.76rem/1 var(--font-mono); white-space: nowrap; cursor: pointer;
+}
+.receipt__actions a { background: #171b17; color: #fdfdf8; }
+.pos[data-state='printed'] .device { transform: translateY(370px); transition: transform 1.7s linear; }
+.pos[data-state='printed'] .receipt { visibility: visible; transform: none; transition: transform 1.7s steps(22); }
+.pos[data-state='printed'] .paper { pointer-events: auto; }
+.pos[data-state='torn'] .receipt { visibility: visible; transform: translate(50px, -120%) rotate(14deg); transition: transform 0.45s ease-in; }
+
+@media (max-width: 1080px) {
+  .pos { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pos__copy { padding-bottom: 0; }
+}
+@media (max-width: 560px) {
+  .device { right: 0; width: min(256px, 100%); }
+  .tpe { padding-inline: 17px; }
+  .paper { left: 19px; right: 19px; }
+  .receipt { padding-inline: 10px; font-size: 0.74rem; }
+  .paycard { top: 372px; left: max(-48px, calc(256px - 100vw + 90px)); width: 172px; height: 112px; padding: 12px; font-size: 0.92rem; }
+  .pos[data-state='reading'] .paycard { transform: rotate(-3deg) translate(64px, -262px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pos, .pos *, .pos *::before { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

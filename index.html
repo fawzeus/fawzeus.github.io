@@ -40,6 +40,8 @@
   <link rel="preload" href="fonts/spectral-normal-500.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="css/modern.css">
+  <link rel="stylesheet" href="css/lab.css">
+  <link rel="stylesheet" href="css/terminal.css">
 
   <script>
     // Theme before first paint, so there is no flash.
@@ -248,6 +250,7 @@
                 <span class="portrait__caption-label">Currently</span>
                 <strong>C/C++ Software Engineer</strong>
                 <span>Telnet · Ingenico partner</span>
+                <a class="portrait__open" href="#terminal" data-terminal-open>See it work</a>
               </figcaption>
             </figure>
             <span class="float-chip float-chip--top">
@@ -615,10 +618,85 @@
             <p class="work__now-title">C/C++ Software Engineer <span>at Telnet · Ingenico partner</span></p>
             <p class="work__now-desc">I work on NFC, contact and magstripe payment flows for certified terminals, from new features to field fixes and Self 2000 LE certification.</p>
           </div>
-          <a class="text-link work__now-link" href="#experience">
-            Full experience
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
-          </a>
+          <div class="work__now-link">
+            <button class="btn btn--primary btn--sm" type="button" data-terminal-toggle aria-expanded="false" aria-controls="terminal">See it work</button>
+            <a class="text-link" href="#experience">
+              Full experience
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="pos" id="terminal" data-terminal data-state="idle" hidden>
+          <div class="pos__copy">
+            <h3>What happens when you tap a card</h3>
+            <p>It takes a second or two at the till, and the software inside the terminal has a lot to get through. Tap the card to run a simplified version. This one prints my résumé.</p>
+            <ol class="pos__steps"><li>Detect the card</li><li>Choose the payment application</li><li>Read the card data</li><li>Check the card is genuine</li><li>Ask the bank for approval</li><li>Print the receipt</li></ol>
+            <p class="pos__note">You can also use the keypad to move around the site. It’s only a demo: no real payment, and no code from work.</p>
+          </div>
+          <div class="pos__stage">
+            <div class="device">
+              <div class="paper">
+                <div class="receipt" id="receipt">
+                  <p class="receipt__name">Faouzi Rjili</p>
+                  <p class="receipt__mid">C/C++ software engineer<br>Tunis, Tunisia<br><span data-receipt-time></span></p>
+                  <dl>
+                    <div><dt>Telnet</dt><dd>2024 to now</dd></div>
+                    <div><dt>Freelance</dt><dd>2023 to 2024</dd></div>
+                    <div><dt>Niiwaa</dt><dd>2023</dd></div>
+                    <div><dt>SUP’COM degree</dt><dd>2023</dd></div>
+                  </dl>
+                  <p>C, C++, embedded Linux<br>EMV, NFC, P2PE, HSM<br>Python, Rust, React</p>
+                  <dl>
+                    <div><dt>ACPC 2021</dt><dd>Hon. mention</dd></div>
+                    <div class="receipt__total"><dt>Projects</dt><dd>16</dd></div>
+                  </dl>
+                  <div class="receipt__actions">
+                    <a href="doc/Faouzi_Rjili_Resume.pdf" target="_blank" rel="noopener">Full résumé</a>
+                    <button type="button" data-tear>Tear off</button>
+                  </div>
+                </div>
+              </div>
+              <div class="tpe">
+                <div class="tpe__slot"></div>
+                <div class="lcd" role="status" aria-live="polite"><p data-lcd>Tap card to print résumé</p><p class="lcd__menu" data-lcd-menu>1 About<br>2 Experience<br>3 Toolkit<br>4 Work<br>5 Contact</p></div>
+                <div class="keys" role="group" aria-label="Keypad: 1 about, 2 experience, 3 toolkit, 4 work, 5 contact"><button type="button" class="key" data-key="1">1</button><button type="button" class="key" data-key="2">2</button><button type="button" class="key" data-key="3">3</button><button type="button" class="key" data-key="4">4</button><button type="button" class="key" data-key="5">5</button><button type="button" class="key" data-key="6">6</button><button type="button" class="key" data-key="7">7</button><button type="button" class="key" data-key="8">8</button><button type="button" class="key" data-key="9">9</button><button type="button" class="key" data-key="*">*</button><button type="button" class="key" data-key="0">0</button><button type="button" class="key" data-key="#">#</button>
+                  <button type="button" class="key key--stop" data-key="stop" aria-label="Cancel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+                  <button type="button" class="key key--clear" data-key="clear" aria-label="Clear"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+                  <button type="button" class="key key--ok" data-key="ok" aria-label="Print résumé"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4"/></svg></button>
+                </div>
+              </div>
+              <button class="paycard" type="button" data-card>
+                <svg class="paycard__chip" viewBox="0 0 34 26" aria-hidden="true"><rect x="1" y="1" width="32" height="24" rx="4"/><path d="M1 9h10v8H1M33 9H23v8h10M11 1v24M23 1v24"/></svg>
+                <svg class="paycard__waves" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a7 7 0 0 1 0 8M10 6a12 12 0 0 1 0 12M14 4a17 17 0 0 1 0 16"/></svg>
+                <span>Tap to print<br>my résumé</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab" id="lab" data-lab data-reveal>
+          <div class="lab__head">
+            <h3>Try them here</h3>
+            <p>Six of these projects, rewritten in JavaScript so they run in your browser.</p>
+            <div class="lab__tabs" role="tablist" aria-label="Projects to try">
+              <button class="lab__tab" type="button" role="tab" id="tab-path" aria-controls="lab-panel" aria-selected="true" tabindex="0" data-demo="path" data-source="https://github.com/fawzeus/distance-algorithms-visualization" data-meta="2023, React" data-text="Draw walls or generate a maze, then compare how A*, Dijkstra, BFS and DFS search it. The original also runs a bidirectional search.">Pathfinding</button>
+              <button class="lab__tab" type="button" role="tab" id="tab-huffman" aria-controls="lab-panel" aria-selected="false" tabindex="-1" data-demo="huffman" data-source="https://github.com/fawzeus/data-compression-tool" data-meta="2025, C" data-text="Huffman coding gives common characters short codes and rare ones long codes. Type anything and see what it saves. The original compresses whole files, losslessly.">Data compressor</button>
+              <button class="lab__tab" type="button" role="tab" id="tab-sudoku" aria-controls="lab-panel" aria-selected="false" tabindex="-1" data-demo="sudoku" data-source="https://github.com/fawzeus/sudoku-solver" data-meta="2021, Python, OpenCV" data-text="Backtracking tries a digit, moves on, and backs up when it gets stuck. The original first reads the grid from a photo, then draws the answer back onto it.">Sudoku solver</button>
+              <button class="lab__tab" type="button" role="tab" id="tab-buffon" aria-controls="lab-panel" aria-selected="false" tabindex="-1" data-demo="buffon" data-source="https://github.com/fawzeus/Buffon-s-needle-simulator" data-meta="2024, C++, SFML" data-text="Drop needles on a lined floor and count how many cross a line. That share is enough to estimate pi.">Buffon’s needle</button>
+              <button class="lab__tab" type="button" role="tab" id="tab-ascii" aria-controls="lab-panel" aria-selected="false" tabindex="-1" data-demo="ascii" data-source="https://github.com/fawzeus/Ascii-Art" data-meta="2021, Python, OpenCV" data-text="Every block of pixels becomes the character with the closest brightness. The original converts MP4 video in colour, frame by frame.">ASCII art</button>
+              <button class="lab__tab" type="button" role="tab" id="tab-snake" aria-controls="lab-panel" aria-selected="false" tabindex="-1" data-demo="snake" data-source="https://github.com/fawzeus/snake-game" data-meta="2024, C++, SFML" data-text="Eat the fruit, get longer, avoid your own tail. I also trained an agent to play it, which is in the list below.">Snake</button>
+            </div>
+          </div>
+          <div class="lab__panel" id="lab-panel" role="tabpanel" aria-labelledby="tab-path">
+            <div class="lab__intro">
+              <p class="lab__name" data-lab-name>Pathfinding</p>
+              <p class="lab__text" data-lab-text></p>
+              <p class="lab__meta" data-lab-meta></p>
+              <a class="text-link" data-lab-source href="https://github.com/fawzeus" target="_blank" rel="noopener noreferrer">Original source <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+            <div class="lab__stage" data-lab-stage></div>
+          </div>
         </div>
 
         <div class="filters" role="group" aria-label="Filter projects" data-reveal>
@@ -663,6 +741,7 @@
                 <ul class="project__stack"><li>C++</li><li>SFML</li><li>Monte Carlo</li></ul>
               </div>
             </a>
+            <div class="project__try"><button class="btn btn--primary btn--sm" type="button" data-try="buffon" aria-label="Try Buffon’s Needle here">Try it here</button></div>
           </article>
 
           <article class="project" data-category="systems" data-reveal style="--reveal-delay: 120ms">
@@ -681,6 +760,7 @@
                 <ul class="project__stack"><li>React</li><li>A*</li><li>Dijkstra</li></ul>
               </div>
             </a>
+            <div class="project__try"><button class="btn btn--primary btn--sm" type="button" data-try="path" aria-label="Try Pathfinding Visualizer here">Try it here</button></div>
           </article>
 
           <article class="project" data-category="systems" data-reveal style="--reveal-delay: 120ms">
@@ -699,6 +779,7 @@
                 <ul class="project__stack"><li>C</li><li>Huffman</li><li>CLI</li></ul>
               </div>
             </a>
+            <div class="project__try"><button class="btn btn--primary btn--sm" type="button" data-try="huffman" aria-label="Try Data Compressor here">Try it here</button></div>
           </article>
 
           <article class="project" data-category="ai" data-reveal style="--reveal-delay: 180ms">
@@ -789,6 +870,7 @@
                 <ul class="project__stack"><li>Python</li><li>OpenCV</li><li>Backtracking</li></ul>
               </div>
             </a>
+            <div class="project__try"><button class="btn btn--primary btn--sm" type="button" data-try="sudoku" aria-label="Try Sudoku Solver here">Try it here</button></div>
           </article>
 
           <article class="project" data-category="ai" data-reveal style="--reveal-delay: 480ms">
@@ -861,6 +943,7 @@
                 <ul class="project__stack"><li>C++</li><li>SFML</li><li>Game loop</li></ul>
               </div>
             </a>
+            <div class="project__try"><button class="btn btn--primary btn--sm" type="button" data-try="snake" aria-label="Try Snake Game here">Try it here</button></div>
           </article>
 
           <article class="project" data-category="games" data-reveal style="--reveal-delay: 720ms">
@@ -897,6 +980,7 @@
                 <ul class="project__stack"><li>Python</li><li>OpenCV</li><li>ASCII</li></ul>
               </div>
             </a>
+            <div class="project__try"><button class="btn btn--primary btn--sm" type="button" data-try="ascii" aria-label="Try ASCII Art here">Try it here</button></div>
           </article>
 
           <article class="project" data-category="systems" data-reveal style="--reveal-delay: 840ms">
@@ -1051,6 +1135,8 @@
         <li><a class="cmdk__item" href="#about" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg></span><span class="cmdk__label">About<small>Who I am, briefly</small></span><span class="cmdk__kind">Section</span></a></li>
         <li><a class="cmdk__item" href="#experience" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span><span class="cmdk__label">Experience<small>Where I’ve worked and studied</small></span><span class="cmdk__kind">Section</span></a></li>
         <li><a class="cmdk__item" href="#work" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span><span class="cmdk__label">Projects<small>16 things I’ve built</small></span><span class="cmdk__kind">Section</span></a></li>
+        <li><a class="cmdk__item" href="#lab" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span><span class="cmdk__label">Try the projects<small>Six that run in your browser</small></span><span class="cmdk__kind">Section</span></a></li>
+        <li><a class="cmdk__item" href="#terminal" data-terminal-open data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span><span class="cmdk__label">Payment terminal<small>Tap a card, print my résumé</small></span><span class="cmdk__kind">Section</span></a></li>
         <li><a class="cmdk__item" href="#skills" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span><span class="cmdk__label">Toolkit<small>What I work with</small></span><span class="cmdk__kind">Section</span></a></li>
         <li><a class="cmdk__item" href="#contact" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span><span class="cmdk__label">Contact<small>Send me a message</small></span><span class="cmdk__kind">Section</span></a></li>
         <li><a class="cmdk__item" href="doc/Faouzi_Rjili_Resume.pdf" target="_blank" rel="noopener" data-command><span class="cmdk__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span><span class="cmdk__label">Résumé<small>Download the PDF</small></span><span class="cmdk__kind">File</span></a></li>
@@ -1068,5 +1154,7 @@
   </dialog>
 
   <script src="js/modern.js" defer></script>
+  <script type="module" src="js/terminal.js"></script>
+  <script type="module" src="js/lab.js"></script>
 </body>
 </html>
